@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rait Putri Isnaini 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #6b1a2a;
+    --maroon-light: #8b2a3e;
+    --rose: #c9606a;
+    --pink: #f4a7b9;
+    --blush: #fdf0f4;
+    --cream: #fff8fa;
+    --white: #ffffff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  audio { display: none; }
+
+  /* ===== PAGES ===== */
+  .page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s cubic-bezier(.4,0,.2,1);
+    padding: 20px;
+  }
+  .page.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ===== PETALS ===== */
+  .petals-bg {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .petal {
+    position: absolute; top: -30px;
+    animation: petalFall linear infinite;
+    opacity: 0.5;
+  }
+  @keyframes petalFall {
+    0%   { transform: translateY(-30px) rotate(0deg) translateX(0); opacity: .6; }
+    50%  { transform: translateY(50vh) rotate(180deg) translateX(20px); opacity: .4; }
+    100% { transform: translateY(105vh) rotate(360deg) translateX(-10px); opacity: 0; }
+  }
+
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--pink), transparent);
+    margin: 16px auto;
+  }
+
+  /* ===== PULSE ===== */
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes nameGlow {
+    from { text-shadow: 0 4px 20px rgba(249,167,185,0.4); }
+    to   { text-shadow: 0 4px 50px rgba(249,167,185,0.9), 0 0 80px rgba(201,96,106,0.3); }
+  }
+  @keyframes cardPop {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes photoFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes btnPulse {
+    0%,100% { box-shadow: 0 6px 28px rgba(201,96,106,0.55); }
+    50%     { box-shadow: 0 6px 40px rgba(201,96,106,0.85), 0 0 20px rgba(214,58,106,0.3); }
+  }
+
+  /* ===== START OVERLAY ===== */
+  #startOverlay {
+    position: fixed; inset: 0;
+    background: linear-gradient(180deg, var(--maroon) 0%, #3a0c19 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 200; text-align: center; padding: 32px;
+  }
+  #startOverlay .emoji { font-size: 48px; margin-bottom: 20px; animation: pulse 1.8s infinite; }
+  #startOverlay .big-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(52px,14vw,90px);
+    color: white;
+    text-shadow: 0 4px 30px rgba(249,167,185,0.6);
+    margin-bottom: 8px; line-height: 1;
+  }
+  #startOverlay p {
+    color: rgba(255,255,255,0.6);
+    font-size: clamp(13px,3.5vw,16px);
+    font-weight: 300; font-style: italic;
+    margin-bottom: 40px; line-height: 1.6;
+  }
+  #startBtn {
+    background: white; color: var(--maroon);
+    border: none; padding: 16px 48px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+  }
+  #startBtn:hover { transform: translateY(-3px) scale(1.03); }
+
+  /* ===== PAGE 1: OPENING ===== */
+  #page1 {
+    background: linear-gradient(180deg, var(--maroon) 0%, #4a0f1a 60%, #2d0810 100%);
+  }
+  .opening-wrap {
+    text-align: center; z-index: 1;
+    animation: fadeSlideUp 1.2s ease both;
+  }
+  .opening-deco {
+    color: var(--pink);
+    font-size: clamp(12px,3vw,15px);
+    letter-spacing: 4px; text-transform: uppercase;
+    margin-bottom: 10px; font-weight: 300; opacity: 0.8;
+  }
+  .opening-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(56px,14vw,96px);
+    color: var(--white); line-height: 1;
+    margin-bottom: 4px;
+    animation: nameGlow 3s ease-in-out infinite alternate;
+  }
+  .opening-from {
+    color: rgba(255,255,255,0.55);
+    font-size: clamp(12px,3vw,14px);
+    font-weight: 300; font-style: italic;
+    margin-top: 10px; line-height: 1.8;
+  }
+  .opening-from span { color: var(--pink); font-weight: 600; }
+  .heart-deco { font-size: 28px; margin: 8px 0 24px; animation: pulse 2s infinite; display: block; }
+
+  /* ===== PAGE 2: SORRY ===== */
+  #page2 { background: var(--blush); }
+  .sorry-card {
+    background: white; border-radius: 28px;
+    padding: clamp(32px,7vw,56px) clamp(28px,7vw,52px);
+    max-width: 480px; width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(107,26,42,0.12);
+    border: 1.5px solid rgba(201,96,106,0.15);
+    z-index: 1; animation: cardPop 0.6s ease both;
+  }
+  .sorry-emoji { font-size: clamp(36px,9vw,52px); margin-bottom: 12px; display: block; }
+  .sorry-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(20px,5vw,26px);
+    color: var(--maroon); font-style: italic;
+    margin-bottom: 16px; line-height: 1.3;
+  }
+  .sorry-text {
+    font-size: clamp(14px,3.5vw,16px);
+    color: #7a4a55; line-height: 1.95; font-weight: 300;
+  }
+  .sorry-text strong { color: var(--maroon); font-weight: 700; }
+
+  /* ===== PHOTO PAGES ===== */
+  .photo-page {
+    background: linear-gradient(160deg, #fff0f4 0%, #fce4ec 50%, #fff8fa 100%);
+  }
+  .photo-wrap {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 18px;
+    z-index: 1; width: 100%; max-width: 400px;
+    animation: photoFadeIn 0.7s ease both;
+  }
+  .photo-frame {
+    width: 100%; max-height: 58vh;
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 12px 48px rgba(107,26,42,0.22), 0 4px 16px rgba(201,96,106,0.15);
+    border: 3px solid rgba(255,255,255,0.9);
+    position: relative;
+  }
+  .photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .photo-corner {
+    position: absolute; font-size: 16px; opacity: 0.75;
+  }
+  .photo-corner.tl { top:10px; left:10px; }
+  .photo-corner.tr { top:10px; right:10px; }
+  .photo-corner.bl { bottom:10px; left:10px; }
+  .photo-corner.br { bottom:10px; right:10px; }
+
+  /* ===== BUTTONS ===== */
+  .btn-main {
+    background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+    color: white; border: none;
+    padding: 14px 36px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(13px,3.5vw,16px); font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(107,26,42,0.4);
+    transition: all 0.25s ease;
+  }
+  .btn-main:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(107,26,42,0.5); }
+  .btn-main:active { transform: scale(0.97); }
+
+  .btn-highlight {
+    background: linear-gradient(135deg, #d63a6a 0%, var(--rose) 50%, #e05578 100%);
+    color: white; border: none;
+    padding: 15px 28px; border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(13px,3.5vw,15px); font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 28px rgba(201,96,106,0.55);
+    transition: all 0.25s ease;
+    animation: btnPulse 2s ease-in-out infinite;
+  }
+  .btn-highlight:hover { transform: translateY(-3px) scale(1.04); }
+  .btn-highlight:active { transform: scale(0.97); }
+
+  /* ===== FINAL PAGE ===== */
+  #page9 {
+    background: linear-gradient(180deg, var(--maroon) 0%, #3a0c19 100%);
+  }
+  .final-wrap {
+    text-align: center; z-index: 1; padding: 0 20px;
+    animation: fadeSlideUp 0.8s ease both;
+  }
+  .final-wrap p {
+    color: rgba(255,255,255,0.7);
+    font-size: clamp(14px,3.5vw,17px);
+    font-weight: 300; font-style: italic;
+    line-height: 1.95; margin-top: 16px;
+  }
+  .final-wrap p span { color: var(--pink); font-weight: 700; }
+
+  /* ===== MUSIC BTN ===== */
+  .music-btn {
+    position: fixed; bottom: 16px; right: 16px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--maroon);
+    border: 2px solid rgba(255,255,255,0.25);
+    color: white; font-size: 18px;
+    cursor: pointer; z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(107,26,42,0.45);
+    transition: transform 0.2s;
+  }
+  .music-btn:hover { transform: scale(1.1); }
+
+  /* ===== PROGRESS DOTS ===== */
+  .progress-dots {
+    position: fixed; bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 10;
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(107,26,42,0.2);
+    transition: all 0.3s ease;
+  }
+  .dot.active {
+    background: var(--maroon);
+    width: 20px; border-radius: 3px;
+  }
+
+  /* ===== BACK TO START BTN ===== */
+  .back-btn {
+    position: fixed; bottom: 16px; left: 16px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--maroon);
+    border: 2px solid rgba(255,255,255,0.25);
+    color: white; font-size: 16px;
+    cursor: pointer; z-index: 50;
+    display: none; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(107,26,42,0.45);
+    transition: transform 0.2s;
+  }
+  .back-btn:hover { transform: scale(1.1); }
+  .back-btn.show { display: flex; }
+
+  /* ===== FINAL PAGE COLLAGE ===== */
+  #page9 {
+    background: linear-gradient(180deg, var(--maroon) 0%, #3a0c19 100%);
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding-top: 40px;
+    padding-bottom: 80px;
+  }
+  .final-wrap {
+    text-align: center; z-index: 1; padding: 0 20px;
+    animation: fadeSlideUp 0.8s ease both;
+    width: 100%; max-width: 480px;
+  }
+  .final-wrap p {
+    color: rgba(255,255,255,0.7);
+    font-size: clamp(14px,3.5vw,17px);
+    font-weight: 300; font-style: italic;
+    line-height: 1.95; margin-top: 16px;
+  }
+  .final-wrap p span { color: var(--pink); font-weight: 700; }
+
+  .collage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 28px;
+    width: 100%;
+  }
+  .collage-item {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    border: 2px solid rgba(255,255,255,0.15);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    animation: galleryPop 0.5s ease both;
+  }
+  .collage-item:nth-child(1) { animation-delay: 0.1s; }
+  .collage-item:nth-child(2) { animation-delay: 0.2s; }
+  .collage-item:nth-child(3) { animation-delay: 0.3s; }
+  .collage-item:nth-child(4) { animation-delay: 0.4s; }
+  .collage-item:nth-child(5) { animation-delay: 0.5s; }
+  .collage-item:nth-child(6) { animation-delay: 0.6s; }
+  .collage-item img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.4s ease;
+  }
+  .collage-item:hover img { transform: scale(1.07); }
+  /* wide item spans 2 cols */
+  .collage-item.wide {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+  }
+  @keyframes galleryPop {
+    from { opacity:0; transform: scale(0.85); }
+    to   { opacity:1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Audio - pastikan lagu.mp3 ada di folder yang sama -->
+<audio id="bgAudio" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Start Overlay -->
+<div id="startOverlay">
+  <div class="emoji">🌹</div>
+  <div class="big-name">Rait Putri Isnaini</div>
+  <div class="divider" style="background:rgba(255,255,255,0.2); margin:14px auto 20px;"></div>
+  <p>ada sesuatu untukmu...</p>
+  <button id="startBtn" onclick="startSite()">Buka 💌</button>
+</div>
+
+<!-- Music Button -->
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<!-- Back to Start Button -->
+<button class="back-btn" id="backBtn" onclick="backToStart()" title="Ulang dari awal">🔄</button>
+
+<!-- Progress Dots -->
+<div class="progress-dots" id="progressDots"></div>
+
+<!-- Petals Background -->
+<div class="petals-bg" id="petalsBg"></div>
+
+<!-- ===== PAGE 1: OPENING ===== -->
+<div class="page" id="page1">
+  <div class="opening-wrap">
+    <div class="opening-deco">✦ untuk kamu ✦</div>
+    <div class="opening-name">Rait Putri Isnaini</div>
+    <div class="divider"></div>
+    <span class="heart-deco">🌸</span>
+    <div class="opening-from">
+      dari <span>Ariel</span> yang sering buat Putti marah<br>
+      dan sering buat Putti sedih
+    </div>
+    <br>
+    <button class="btn-main" onclick="nextPage()" style="margin-top:12px;">Baca yuk →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: MAAF ===== -->
+<div class="page" id="page2">
+  <div class="sorry-card">
+    <span class="sorry-emoji">🥺</span>
+    <h2 class="sorry-title">Maaf ya, Putti...</h2>
+    <div class="divider"></div>
+    <p class="sorry-text">
+      Maaf ya kalau <strong>Ariel</strong> sering buat Putti sedih dan nangis.<br><br>
+      Maaf <strong>Ariel</strong> banyak kurangnya.<br><br>
+      Putti udh selalu buat ariel tidak ovt. makasih yahhhhhhhhh maaf kalau ariel masih banyak salah dan kurangnya
+    </p>
+    <br>
+    <button class="btn-main" onclick="nextPage()">Lanjut →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: FOTO a.jpeg ===== -->
+<div class="page photo-page" id="page3">
+  <div class="photo-wrap">
+    <div class="photo-frame">
+      <img src="a.jpeg" alt="putti">
+      <span class="photo-corner tl">🌸</span>
+      <span class="photo-corner tr">💕</span>
+      <span class="photo-corner bl">✨</span>
+      <span class="photo-corner br">🌹</span>
+    </div>
+    <button class="btn-highlight" onclick="nextPage()">CANTIK KANNNNNNNN 😍</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: FOTO b.jpeg ===== -->
+<div class="page photo-page" id="page4">
+  <div class="photo-wrap">
+    <div class="photo-frame">
+      <img src="b.jpeg" alt="putti">
+      <span class="photo-corner tl">🌸</span>
+      <span class="photo-corner tr">💕</span>
+      <span class="photo-corner bl">✨</span>
+      <span class="photo-corner br">🌹</span>
+    </div>
+    <button class="btn-highlight" onclick="nextPage()">CANTIK KANNNNNNNN 😍</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 5: FOTO v.png ===== -->
+<div class="page photo-page" id="page5">
+  <div class="photo-wrap">
+    <div class="photo-frame">
+      <img src="v.png" alt="putti">
+      <span class="photo-corner tl">🌸</span>
+      <span class="photo-corner tr">💕</span>
+      <span class="photo-corner bl">✨</span>
+      <span class="photo-corner br">🌹</span>
+    </div>
+    <button class="btn-highlight" onclick="nextPage()">CANTIK KANNNNNNNN 😍</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 6: FOTO 2.png ===== -->
+<div class="page photo-page" id="page6">
+  <div class="photo-wrap">
+    <div class="photo-frame">
+      <img src="2.png" alt="putti">
+      <span class="photo-corner tl">🌸</span>
+      <span class="photo-corner tr">💕</span>
+      <span class="photo-corner bl">✨</span>
+      <span class="photo-corner br">🌹</span>
+    </div>
+    <button class="btn-highlight" onclick="nextPage()">CANTIK KANNNNNNNN 😍</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 7: FOTO ad.jpg ===== -->
+<div class="page photo-page" id="page7">
+  <div class="photo-wrap">
+    <div class="photo-frame">
+      <img src="ad.jpg" alt="putti">
+      <span class="photo-corner tl">🌸</span>
+      <span class="photo-corner tr">💕</span>
+      <span class="photo-corner bl">✨</span>
+      <span class="photo-corner br">🌹</span>
+    </div>
+    <button class="btn-highlight" onclick="nextPage()">CANTIK KANNNNNNNN 😍</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 8: FOTO adv.png — KUKU NAIL ART ===== -->
+<div class="page photo-page" id="page8">
+  <div class="photo-wrap">
+    <div class="photo-frame">
+      <img src="adv.png" alt="kuku putti">
+      <span class="photo-corner tl">💅</span>
+      <span class="photo-corner tr">✨</span>
+      <span class="photo-corner bl">🌹</span>
+      <span class="photo-corner br">💕</span>
+    </div>
+    <button class="btn-highlight" onclick="nextPage()" style="font-size:clamp(11px,2.8vw,14px);">
+      CANTIK BANGET GK SIH KUKUNYA 💅✨
+    </button>
+  </div>
+</div>
+
+<!-- ===== PAGE 9: PENUTUP ===== -->
+<div class="page" id="page9">
+  <div class="final-wrap">
+    <span style="font-size:52px; animation:pulse 2s infinite; display:block; margin-bottom:20px;">🌹</span>
+    <div class="opening-name" style="font-size:clamp(40px,10vw,64px); color:white; margin-bottom:12px;">
+      Makasih, Putti
+    </div>
+    <div class="divider"></div>
+    <p>
+      Makasih udah sabar sama Ariel.<br>
+      dan Ariel mau jadi lebih baik itu.<br><br>
+      <span>Ariel sayang Putti 💕</span>
+    </p>
+
+    <!-- Collage semua foto -->
+    <div class="collage-grid">
+      <div class="collage-item">
+        <img src="a.jpeg" alt="putti">
+      </div>
+      <div class="collage-item">
+        <img src="b.jpeg" alt="putti">
+      </div>
+      <div class="collage-item">
+        <img src="v.png" alt="putti">
+      </div>
+      <div class="collage-item wide">
+        <img src="2.png" alt="putti" style="object-position: center top;">
+      </div>
+      <div class="collage-item">
+        <img src="adv.png" alt="kuku putti">
+      </div>
+      <div class="collage-item wide">
+        <img src="ad.jpg" alt="putti">
+      </div>
+    </div>
+
+    <div style="margin-top:28px; padding-bottom:12px;">
+      <button class="btn-main" onclick="backToStart()" style="background:rgba(255,255,255,0.15); border:1.5px solid rgba(255,255,255,0.3); backdrop-filter:blur(8px);">
+        🔄 Ulangi dari awal
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const pageIds = ['page1','page2','page3','page4','page5','page6','page7','page8','page9'];
+  let cur = 0;
+  let playing = false;
+  const audio = document.getElementById('bgAudio');
+
+  function buildDots() {
+    const c = document.getElementById('progressDots');
+    c.innerHTML = '';
+    pageIds.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active' : '');
+      d.id = 'dot' + i;
+      c.appendChild(d);
+    });
+  }
+
+  function showPage(idx) {
+    pageIds.forEach((id, i) => {
+      document.getElementById(id).classList.remove('active');
+      const dot = document.getElementById('dot' + i);
+      if (dot) dot.className = 'dot' + (i === idx ? ' active' : '');
+    });
+    document.getElementById(pageIds[idx]).classList.add('active');
+    cur = idx;
+
+    // Tampilkan / sembunyikan tombol back
+    const backBtn = document.getElementById('backBtn');
+    if (idx > 0) {
+      backBtn.classList.add('show');
+    } else {
+      backBtn.classList.remove('show');
+    }
+  }
+
+  function nextPage() {
+    if (cur < pageIds.length - 1) showPage(cur + 1);
+  }
+
+  function backToStart() {
+    // Restart lagu dari detik 0
+    audio.currentTime = 0;
+    if (!playing) {
+      audio.play().then(() => { playing = true; document.getElementById('musicBtn').textContent = '🎵'; }).catch(() => {});
+    }
+    showPage(0);
+  }
+
+  function startSite() {
+    document.getElementById('startOverlay').style.display = 'none';
+    audio.currentTime = 0;
+    audio.volume = 0.7;
+    audio.play().then(() => { playing = true; }).catch(() => {});
+    buildDots();
+    showPage(0);
+    createPetals();
+  }
+
+  function toggleMusic() {
+    if (playing) {
+      audio.pause();
+      playing = false;
+      document.getElementById('musicBtn').textContent = '🔇';
+    } else {
+      audio.play();
+      playing = true;
+      document.getElementById('musicBtn').textContent = '🎵';
+    }
+  }
+
+  function createPetals() {
+    const c = document.getElementById('petalsBg');
+    const emojis = ['🌸','🌺','🌷','✿','💮','🌹'];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = (10 + Math.random() * 14) + 'px';
+      p.style.animationDuration = (7 + Math.random() * 9) + 's';
+      p.style.animationDelay = (Math.random() * 12) + 's';
+      c.appendChild(p);
+    }
+  }
+
+  // Lagu otomatis mulai dari awal saat halaman dibuka
+  window.addEventListener('load', () => {
+    audio.currentTime = 0;
+    audio.volume = 0.7;
+    audio.play().then(() => {
+      playing = true;
+      document.getElementById('musicBtn').textContent = '🎵';
+    }).catch(() => {
+      // Autoplay diblokir browser — tunggu interaksi user (klik Buka)
+    });
+  });
+
+  // Swipe support (mobile)
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  });
+  document.addEventListener('touchend', e => {
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (dy < -50) nextPage();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') nextPage();
+  });
+</script>
+</body>
+</html>
